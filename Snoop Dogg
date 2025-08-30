@@ -1,0 +1,45 @@
+--SNOOP DOGG MLG REMIX CODED By tr4gic lol
+
+script.Parent.MouseButton1Click:Connect(function()
+	local Workspace = game:GetService("Workspace")
+
+	function playSound(soundId, loop, pitch, volume, distortionLevel)
+		local sound = Instance.new("Sound")
+		sound.SoundId = "rbxassetid://" .. soundId
+		sound.Parent = Workspace
+		sound.Looped = loop
+		sound.Pitch = pitch
+		sound.Volume = volume
+
+		if distortionLevel and distortionLevel > 0.99 then
+			local distortionEffect = Instance.new("DistortionSoundEffect")
+			distortionEffect.Level = 0.99
+			distortionEffect.Parent = sound
+		end
+
+		sound:Play()
+		return sound
+	end
+
+	local soundIds = {
+		88009548512702,
+		74440395970864,
+
+	}
+
+	local fixedPitch = 0.2
+	local fixedVolume = 10
+	local fixedDistortion = 1
+
+	while true do
+		for i, soundId in soundIds do 
+			local sound = playSound(soundId, false, fixedPitch, fixedVolume, fixedDistortion)
+			repeat
+				task.wait(0.1)
+			until not sound.IsPlaying
+			if sound then
+				sound:Destroy()
+			end
+		end
+	end
+end)
